@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUOTA CRUSHER - Escape to Austin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="screen-border">
+
+      <!-- START SCREEN -->
+      <div id="start-screen" class="screen active">
+        <div class="start-content">
+          <h1 class="game-title">QUOTA CRUSHER</h1>
+          <p class="subtitle">Sales Training Arcade Game</p>
+
+          <h2>Escape to Austin!</h2>
+
+          <!-- Avatar Customization -->
+          <div class="customization-section">
+            <p class="section-label" style="text-align: center; margin-bottom: 16px;">CREATE YOUR CHARACTER</p>
+
+            <div class="avatar-preview">
+              <canvas id="avatar-preview-canvas" width="100" height="140"></canvas>
+            </div>
+
+            <div class="name-input-group">
+              <label for="player-name">YOUR NAME</label>
+              <input type="text" id="player-name" class="name-input" placeholder="Enter your name" maxlength="20">
+            </div>
+
+            <div class="customization-options">
+              <div class="option-group">
+                <label>HAT</label>
+                <button class="option-btn selected" data-type="hat" data-value="none">❌</button>
+                <button class="option-btn" data-type="hat" data-value="cap">🧢</button>
+                <button class="option-btn" data-type="hat" data-value="tophat">🎩</button>
+              </div>
+              <div class="option-group">
+                <label>TOP</label>
+                <button class="option-btn selected" data-type="top" data-value="shirt">👔</button>
+                <button class="option-btn" data-type="top" data-value="vest">🦺</button>
+                <button class="option-btn" data-type="top" data-value="sweater">🧥</button>
+              </div>
+              <div class="option-group">
+                <label>SHOES</label>
+                <button class="option-btn selected" data-type="shoes" data-value="dress">👞</button>
+                <button class="option-btn" data-type="shoes" data-value="sneakers">👟</button>
+                <button class="option-btn" data-type="shoes" data-value="boots">🥾</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Stats -->
+          <div class="stats-section" id="stats-section">
+            <span class="section-label">YOUR PROGRESS</span>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-value" id="games-played">0</span>
+                <span class="stat-label">Games Played</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="best-level">0</span>
+                <span class="stat-label">Best Level Reached</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="total-completed">0</span>
+                <span class="stat-label">Times Completed</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="avg-score">--</span>
+                <span class="stat-label">Average Score</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instructions -->
+          <div class="instructions">
+            <span class="section-label">MISSION BRIEFING</span>
+            <p>
+              The GTM KICKOFF in Austin awaits! Your rocket ship is ready...
+            </p>
+            <p>
+              But first, escape the office! Prospects are EVERYWHERE and they
+              WILL chase you down. There is NO escape - you MUST face them!
+            </p>
+            <div class="divider"></div>
+            <span class="section-label">CONTROLS</span>
+            <p>
+              Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move around the office.
+              The prospect WILL catch you - be ready to answer their challenge!
+            </p>
+            <div class="divider"></div>
+            <span class="section-label">SCORING</span>
+            <p>• Each response is graded 0-100 by AI</p>
+            <p>• You need 80+ to pass each level</p>
+            <p>• Master all 22 scenarios to reach Austin!</p>
+            <p>• 8 Discovery + 6 Positioning + 8 Objections</p>
+          </div>
+
+          <div class="button-container">
+            <button class="btn btn-primary" onclick="startGame()">
+              START GAME
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARENA SCREEN -->
+      <div id="arena-screen" class="screen">
+        <div class="arena-header">
+          <div>
+            <div class="location" id="arena-location"></div>
+            <div class="level-info">
+              Level <span id="arena-level-number"></span> / <span id="arena-total-levels">22</span>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="color: var(--poppy); font-weight: 600;">INCOMING:</div>
+            <div id="target-prospect" class="blink"></div>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="arena-progress-fill"></div>
+        </div>
+
+        <div class="arena-container">
+          <canvas id="game-canvas" width="800" height="480"></canvas>
+          <div class="arena-instructions">
+            Move with <span class="key">↑</span><span class="key">↓</span><span class="key">←</span><span class="key">→</span> or <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> — The prospect WILL catch you!
+          </div>
+        </div>
+
+        <div class="arena-legend">
+          <span class="legend-item"><span class="player-icon" id="legend-player">🧑</span> = YOU</span>
+          <span class="legend-item"><span class="prospect-icon">👔</span> = PROSPECT</span>
+        </div>
+
+        <!-- CHALLENGE DIALOG OVERLAY -->
+        <div id="dialog-overlay" class="dialog-overlay">
+          <div id="challenge-dialog" class="challenge-dialog">
+            <!-- Question Section -->
+            <div id="dialog-question-section" class="dialog-section">
+              <div class="dialog-header">
+                <span class="dialog-category" id="dialog-category"></span>
+              </div>
+
+              <div class="dialog-prospect">
+                <div class="prospect-avatar">👔</div>
+                <div class="prospect-bubble">
+                  <div class="dialog-prospect-name" id="dialog-prospect-name"></div>
+                  <div class="dialog-dialogue">"<span id="dialog-dialogue"></span>"</div>
+                </div>
+              </div>
+
+              <div class="dialog-challenge">
+                <span class="prompt">YOUR CHALLENGE</span>
+                <p id="dialog-question"></p>
+              </div>
+            </div>
+
+            <!-- Input Section -->
+            <div id="dialog-input-section" class="dialog-section">
+              <div class="dialog-input-area">
+                <span class="prompt">YOUR RESPONSE</span>
+                <textarea
+                  id="dialog-response-input"
+                  class="dialog-response-input"
+                  placeholder="Type your sales response here..."
+                ></textarea>
+              </div>
+
+              <div class="dialog-buttons">
+                <button class="btn btn-primary" onclick="submitDialogResponse()" id="dialog-submit-btn">
+                  SUBMIT
+                </button>
+                <button class="btn btn-warning" onclick="toggleDialogHint()">
+                  HINT
+                </button>
+              </div>
+
+              <div class="dialog-hint" id="dialog-hint-section">
+                <span class="prompt">HINT</span>
+                <p id="dialog-hint-text"></p>
+              </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="dialog-loading" class="dialog-loading">
+              <div class="loading-spinner"></div>
+              <p>GRADING RESPONSE...</p>
+            </div>
+
+            <!-- Result Section -->
+            <div id="dialog-result-section" class="dialog-section hidden">
+              <h2 id="dialog-result-title" class="dialog-result-title"></h2>
+              <div id="dialog-score-display" class="dialog-score"></div>
+
+              <div class="dialog-feedback">
+                <span class="prompt">AI FEEDBACK</span>
+                <p id="dialog-feedback-text"></p>
+              </div>
+
+              <div class="dialog-reference">
+                <span class="prompt">REFERENCE ANSWER</span>
+                <p id="dialog-reference-answer"></p>
+              </div>
+
+              <div class="dialog-buttons">
+                <button class="btn btn-primary" onclick="dialogNextLevel()" id="dialog-next-btn">
+                  CONTINUE
+                </button>
+                <button class="btn btn-secondary" onclick="dialogRetryLevel()" id="dialog-retry-btn">
+                  TRY AGAIN
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL SCREEN (Challenge) -->
+      <div id="level-screen" class="screen">
+        <div class="level-info">
+          <div class="location" id="location"></div>
+          <p><span>Level:</span> <span id="level-number"></span> / <span id="total-levels">22</span></p>
+          <p><span>Category:</span> <span id="category"></span></p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="prospect-section">
+          <div class="prospect-name" id="prospect-name"></div>
+          <div class="dialogue">
+            "<span id="dialogue"></span>"
+          </div>
+        </div>
+
+        <div class="question-section">
+          <span class="prompt">YOUR CHALLENGE</span>
+          <p id="question"></p>
+        </div>
+
+        <div class="input-area">
+          <span class="prompt">YOUR RESPONSE</span>
+          <textarea
+            id="response-input"
+            class="response-input"
+            placeholder="Type your sales response here..."
+          ></textarea>
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-primary" onclick="submitResponse()" id="submit-btn">
+            SUBMIT RESPONSE
+          </button>
+          <button class="btn btn-warning" onclick="toggleHint()">
+            HINT
+          </button>
+        </div>
+
+        <div class="hint-section" id="hint-section">
+          <span class="prompt">HINT</span>
+          <p id="hint-text"></p>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div id="result-screen" class="screen">
+        <div class="result-box" id="result-box">
+          <h2 id="result-title"></h2>
+          <div class="score" id="score-display"></div>
+          <p id="result-message"></p>
+        </div>
+
+        <div class="feedback-section">
+          <span class="prompt">AI FEEDBACK</span>
+          <p id="feedback-text"></p>
+        </div>
+
+        <div class="reference-answer">
+          <span class="prompt">REFERENCE ANSWER</span>
+          <p id="reference-answer"></p>
+        </div>
+
+        <div class="button-container">
+          <button class="btn btn-primary" onclick="nextLevel()" id="next-btn">
+            CONTINUE
+          </button>
+          <button class="btn btn-secondary" onclick="retryLevel()" id="retry-btn">
+            TRY AGAIN
+          </button>
+        </div>
+      </div>
+
+      <!-- VICTORY SCREEN -->
+      <div id="victory-screen" class="screen">
+        <div class="victory-content">
+          <div class="victory-art">🚀</div>
+
+          <h2>YOU MADE IT TO AUSTIN!</h2>
+
+          <p style="margin: 20px 0; font-size: 18px;">
+            Congratulations! You've mastered the Service Sales Playbook
+            and escaped the office. The GTM Kickoff awaits!
+          </p>
+
+          <div class="stats">
+            <span class="prompt">FINAL STATS</span>
+            <p>Levels Completed: <span id="levels-completed">22</span> / <span id="victory-total-levels">22</span></p>
+            <p>Average Score: <span id="average-score">0</span></p>
+            <p>Your Best Run: <span id="best-run">0</span></p>
+          </div>
+
+          <p style="margin: 20px 0; color: var(--poppy); font-weight: 600;">
+            Welcome to the Space-Themed GTM Kickoff!<br>
+            You're now ready to crush Service sales!
+          </p>
+
+          <div class="button-container">
+            <button class="btn btn-primary" onclick="restartGame()">
+              PLAY AGAIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING SCREEN -->
+      <div id="loading-screen" class="screen">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>GRADING RESPONSE</p>
+          <p class="sub">Analyzing with AI...</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

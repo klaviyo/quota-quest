@@ -1,0 +1,1127 @@
+/* =============================================================================
+   QUOTA CRUSHER - Klaviyo Brand Color Scheme
+   Late 1980s Arcade Style with Modern Readability
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Klaviyo Primary Colors */
+  --charcoal: #232426;
+  --cotton: #FFFAF3;
+  --poppy: #EF6351;
+
+  /* Klaviyo Secondary Colors */
+  --sage: #BBC7B6;
+  --lavender: #C9AEF1;
+  --lemon: #F9FD99;
+  --sand: #E9DCC6;
+
+  /* Derived colors */
+  --charcoal-light: #3a3a3d;
+  --poppy-dark: #d94d3a;
+  --poppy-glow: rgba(239, 99, 81, 0.4);
+  --success-green: #4CAF50;
+  --text-primary: var(--charcoal);
+  --text-secondary: #5a5a5d;
+  --bg-primary: var(--cotton);
+  --bg-secondary: var(--sand);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 16px;
+  min-height: 100vh;
+}
+
+/* =============================================================================
+   LAYOUT
+   ============================================================================= */
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  min-height: 100vh;
+}
+
+.screen-border {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(35, 36, 38, 0.1);
+  border: 1px solid var(--sand);
+}
+
+/* Remove old CRT effects */
+.screen-border::before,
+.screen-border::after {
+  display: none;
+}
+
+/* =============================================================================
+   TYPOGRAPHY
+   ============================================================================= */
+
+h1, .game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 42px;
+  color: var(--charcoal);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 var(--poppy);
+}
+
+h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--poppy);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--sand);
+}
+
+/* =============================================================================
+   SCREENS
+   ============================================================================= */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+#arena-screen {
+  position: relative;
+}
+
+/* =============================================================================
+   START SCREEN
+   ============================================================================= */
+
+.start-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.instructions {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.instructions p {
+  margin-bottom: 12px;
+}
+
+.instructions .section-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--poppy);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.divider {
+  height: 1px;
+  background: var(--charcoal-light);
+  opacity: 0.2;
+  margin: 16px 0;
+}
+
+/* =============================================================================
+   AVATAR CUSTOMIZATION
+   ============================================================================= */
+
+.customization-section {
+  background: white;
+  border: 2px solid var(--sand);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 500px;
+}
+
+.avatar-preview {
+  width: 120px;
+  height: 160px;
+  margin: 0 auto 20px;
+  background: var(--sand);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+  border: 3px solid var(--charcoal);
+}
+
+.avatar-preview canvas {
+  border-radius: 8px;
+}
+
+.name-input-group {
+  margin-bottom: 20px;
+}
+
+.name-input-group label {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 18px;
+  font-family: 'Inter', sans-serif;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  background: var(--cotton);
+  color: var(--charcoal);
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--poppy);
+}
+
+.customization-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.option-group {
+  text-align: center;
+}
+
+.option-group label {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.option-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 24px;
+  background: var(--cotton);
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.option-btn:hover {
+  border-color: var(--lavender);
+  background: white;
+}
+
+.option-btn.selected {
+  border-color: var(--poppy);
+  background: white;
+  box-shadow: 0 0 0 3px var(--poppy-glow);
+}
+
+/* =============================================================================
+   PROGRESS / STATS
+   ============================================================================= */
+
+.stats-section {
+  background: var(--charcoal);
+  color: var(--cotton);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 24px auto;
+  max-width: 500px;
+}
+
+.stats-section .section-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--poppy);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  color: var(--lemon);
+  display: block;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--sage);
+  margin-top: 4px;
+}
+
+/* =============================================================================
+   BUTTONS
+   ============================================================================= */
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 8px;
+}
+
+.btn-primary {
+  background: var(--poppy);
+  color: white;
+  box-shadow: 0 4px 0 var(--poppy-dark);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--poppy-dark);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--poppy-dark);
+}
+
+.btn-secondary {
+  background: var(--charcoal);
+  color: var(--cotton);
+  box-shadow: 0 4px 0 #1a1a1c;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1a1a1c;
+}
+
+.btn-warning {
+  background: var(--lavender);
+  color: var(--charcoal);
+  box-shadow: 0 4px 0 #a08bc7;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-container {
+  text-align: center;
+  margin: 24px 0;
+}
+
+/* =============================================================================
+   ARENA SCREEN
+   ============================================================================= */
+
+.arena-header {
+  background: var(--charcoal);
+  color: var(--cotton);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.arena-header .location {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--lemon);
+}
+
+.arena-header .level-info {
+  font-size: 14px;
+}
+
+.arena-header .level-info span {
+  color: var(--poppy);
+  font-weight: 600;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--charcoal-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--poppy), var(--lemon));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.arena-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#game-canvas {
+  border: 4px solid var(--charcoal);
+  border-radius: 8px;
+  background: var(--sand);
+  box-shadow: 0 8px 32px rgba(35, 36, 38, 0.2);
+}
+
+.arena-instructions {
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: var(--sand);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.arena-instructions .key {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: var(--charcoal);
+  color: var(--cotton);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 0 4px;
+}
+
+.arena-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--sand);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.player-icon, .prospect-icon {
+  font-size: 20px;
+}
+
+/* =============================================================================
+   CHALLENGE DIALOG OVERLAY
+   ============================================================================= */
+
+.dialog-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(35, 36, 38, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  border-radius: 12px;
+}
+
+.dialog-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.challenge-dialog {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 3px solid var(--poppy);
+  animation: dialogSlideIn 0.3s ease;
+}
+
+@keyframes dialogSlideIn {
+  from {
+    transform: translateY(-20px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.dialog-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dialog-category {
+  display: inline-block;
+  background: var(--charcoal);
+  color: var(--lemon);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dialog-prospect {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.prospect-avatar {
+  font-size: 48px;
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.prospect-bubble {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 16px;
+  flex: 1;
+  position: relative;
+  border-left: 4px solid var(--poppy);
+}
+
+.dialog-prospect-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--poppy);
+  margin-bottom: 8px;
+}
+
+.dialog-dialogue {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.dialog-challenge {
+  background: var(--charcoal);
+  color: var(--cotton);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.dialog-challenge .prompt {
+  color: var(--poppy);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dialog-challenge p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dialog-input-area {
+  margin-bottom: 16px;
+}
+
+.dialog-input-area .prompt {
+  color: var(--poppy);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dialog-response-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 14px;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.dialog-response-input:focus {
+  outline: none;
+  border-color: var(--poppy);
+}
+
+.dialog-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.dialog-buttons .btn {
+  padding: 12px 24px;
+  font-size: 14px;
+}
+
+.dialog-hint {
+  background: var(--lemon);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  display: none;
+}
+
+.dialog-hint.visible {
+  display: block;
+  animation: hintFadeIn 0.3s ease;
+}
+
+@keyframes hintFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dialog-hint .prompt {
+  color: var(--charcoal);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dialog-hint p {
+  font-size: 14px;
+  color: var(--charcoal);
+}
+
+.dialog-loading {
+  text-align: center;
+  padding: 40px;
+  display: none;
+}
+
+.dialog-loading.visible {
+  display: block;
+}
+
+.dialog-loading p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--poppy);
+  margin-top: 16px;
+}
+
+.dialog-section.hidden {
+  display: none;
+}
+
+.dialog-result-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dialog-result-title.success {
+  color: var(--success-green);
+}
+
+.dialog-result-title.failure {
+  color: var(--poppy);
+}
+
+.dialog-score {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.dialog-score.pass {
+  color: var(--success-green);
+}
+
+.dialog-score.fail {
+  color: var(--poppy);
+}
+
+.dialog-feedback,
+.dialog-reference {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.dialog-feedback .prompt,
+.dialog-reference .prompt {
+  color: var(--poppy);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dialog-feedback p,
+.dialog-reference p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =============================================================================
+   LEVEL / CHALLENGE SCREEN
+   ============================================================================= */
+
+.level-info {
+  background: var(--charcoal);
+  color: var(--cotton);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.level-info .location {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--lemon);
+  margin-bottom: 8px;
+}
+
+.level-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.level-info p span:first-child {
+  color: var(--sage);
+}
+
+.prospect-section {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  border-left: 4px solid var(--poppy);
+}
+
+.prospect-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--poppy);
+  margin-bottom: 12px;
+}
+
+.dialogue {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.question-section {
+  background: white;
+  border: 2px solid var(--poppy);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.question-section .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--poppy);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.question-section p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =============================================================================
+   INPUT AREA
+   ============================================================================= */
+
+.input-area {
+  margin: 24px 0;
+}
+
+.input-area .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.response-input {
+  width: 100%;
+  min-height: 140px;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+  background: white;
+  color: var(--charcoal);
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.response-input:focus {
+  outline: none;
+  border-color: var(--poppy);
+  box-shadow: 0 0 0 3px var(--poppy-glow);
+}
+
+.response-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* =============================================================================
+   HINT SECTION
+   ============================================================================= */
+
+.hint-section {
+  display: none;
+  background: var(--lavender);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+.hint-section.visible {
+  display: block;
+}
+
+.hint-section .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.hint-section p {
+  color: var(--charcoal);
+  font-size: 14px;
+}
+
+/* =============================================================================
+   RESULT SCREEN
+   ============================================================================= */
+
+.result-box {
+  text-align: center;
+  padding: 32px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.result-box.success {
+  background: linear-gradient(135deg, var(--sage) 0%, #9db897 100%);
+  border: 3px solid var(--success-green);
+}
+
+.result-box.failure {
+  background: linear-gradient(135deg, var(--sand) 0%, #dbc9b0 100%);
+  border: 3px solid var(--poppy);
+}
+
+.result-box h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.score {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 48px;
+  margin: 16px 0;
+}
+
+.score.pass {
+  color: var(--success-green);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.score.fail {
+  color: var(--poppy);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.result-box p {
+  font-size: 16px;
+  color: var(--charcoal);
+}
+
+.feedback-section {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.feedback-section .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.reference-answer {
+  background: white;
+  border-left: 4px solid var(--lavender);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.reference-answer .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--lavender);
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* =============================================================================
+   VICTORY SCREEN
+   ============================================================================= */
+
+.victory-content {
+  text-align: center;
+  padding: 30px;
+}
+
+.victory-art {
+  font-size: 64px;
+  margin: 20px 0;
+  animation: bounce 0.5s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.victory-content h2 {
+  font-size: 24px;
+  color: var(--success-green);
+  margin: 20px 0;
+}
+
+.stats {
+  background: var(--charcoal);
+  color: var(--cotton);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px auto;
+  max-width: 400px;
+  text-align: left;
+}
+
+.stats .prompt {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: var(--poppy);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.stats p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.stats span {
+  color: var(--lemon);
+  font-weight: 600;
+}
+
+/* =============================================================================
+   LOADING SCREEN
+   ============================================================================= */
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--sand);
+  border-top-color: var(--poppy);
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--charcoal);
+  margin: 8px 0;
+}
+
+.loading .sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* =============================================================================
+   ANIMATIONS
+   ============================================================================= */
+
+.blink {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.5; }
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .screen-border {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  h1, .game-title {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 14px 24px;
+  }
+
+  #game-canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .customization-options {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .arena-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
