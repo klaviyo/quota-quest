@@ -42,8 +42,10 @@ let gameProgress = {
   lastPlayed: null
 };
 
-// API endpoint
-const API_URL = 'http://localhost:3000/api/grade';
+// API endpoint - uses relative URL for production (Vercel), falls back to localhost for dev
+const API_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000/api/grade'
+  : '/api/grade';
 
 // =============================================================================
 // LOCAL STORAGE

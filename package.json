@@ -1,0 +1,9 @@
+{
+  "name": "quota-quest",
+  "version": "1.0.0",
+  "description": "Quota Crusher - Sales Training Arcade Game",
+  "type": "module",
+  "dependencies": {
+    "openai": "^4.20.0"
+  }
+}
